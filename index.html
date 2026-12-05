@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#070b14" />
+  <title>Aureiq Hub — .aqp App Ecosystem</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="stylesheet" href="style.css" />
+    <script>
+    (function() {
+      var s = document.createElement('script');
+      s.src = 'https://cdnjs.' + 'cloudflare.com' + '/ajax/libs/jszip/3.10.1/jszip.min.js';
+      document.head.appendChild(s);
+    })();
+  </script>
+      <style>
+    #convIconUploadLabel,
+    #tab-convert label.file-label {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 8px !important;
+      width: 100% !important;
+      height: auto !important;
+      min-height: 44px !important;
+      white-space: normal !important;
+      overflow: visible !important;
+      padding: 12px 14px !important;
+      margin: 10px 0 14px 0 !important;
+      border-radius: 12px !important;
+      box-sizing: border-box !important;
+      text-align: center !important;
+      line-height: 1.35 !important;
+    }
+    #tab-convert .field-label {
+      display: block !important;
+      margin-top: 14px !important;
+      margin-bottom: 6px !important;
+    }
+  </style>
+
+
+</head>
+<body>
+
+  <!-- TOP BRAND HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <img src="logo.png" alt="Aureiq Hub" class="brand-logo" onerror="this.style.display='none'" />
+      <div>
+        <h1>Aureiq Hub</h1>
+        <span class="subtitle">.aqp Ecosystem</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span id="netStatusBadge" class="net-badge online">● Online</span>
+      <button id="btnOpenMyProfile" class="icon-btn" title="Creator Profile">👤</button>
+      <button id="themeToggle" class="icon-btn" title="Switch Dark / Daylight Mode">☀️</button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="main-container">
+
+    <!-- 1. STORE TAB -->
+    <section id="tab-store" class="tab-view active">
+      <div class="search-box">
+        <input type="text" id="storeSearch" placeholder="Search .aqp apps, creators, studios..." />
+      </div>
+
+      <div class="category-pills" id="categoryPills">
+        <button class="pill active" data-cat="All">All</button>
+        <button class="pill" data-cat="Tools">Tools</button>
+        <button class="pill" data-cat="Education">Education</button>
+        <button class="pill" data-cat="Business">Business</button>
+        <button class="pill" data-cat="Games">Games</button>
+        <button class="pill" data-cat="Social">Social</button>
+        <button class="pill" data-cat="Media">Media</button>
+        <button class="pill" data-cat="Productivity">Productivity</button>
+        <button class="pill" data-cat="Finance">Finance</button>
+        <button class="pill" data-cat="Utilities">Utilities</button>
+      </div>
+
+      <div id="spotlightBanner" class="spotlight-card">
+        <div>
+          <span class="spotlight-tag">✨ AUREIQ SPOTLIGHT</span>
+          <h3 id="spotlightTitle">Build & Share Zero-Data Apps</h3>
+          <p id="spotlightDesc">Create offline .aqp packages in Aureiq Studio and share anywhere.</p>
+        </div>
+        <button id="spotlightBtn" class="btn-primary small">Explore</button>
+      </div>
+
+      <div class="section-header">
+        <h2 id="storeSectionTitle">Featured .aqp Apps</h2>
+        <span class="badge-info">Zero-Data Friendly</span>
+      </div>
+
+      <div id="storeGrid" class="app-grid"></div>
+    </section>
+
+    <!-- 2. STUDIO TAB -->
+    <section id="tab-studio" class="tab-view">
+      <div class="section-header">
+        <h2>Aureiq Studio</h2>
+        <span class="badge-offline">100% Offline Engine</span>
+      </div>
+
+      <div class="card studio-card">
+        <label class="field-label">1. Choose App Template</label>
+        <div class="template-chips" id="studioTemplates">
+          <button class="chip active" data-tpl="calculator">🧮 Smart Calculator</button>
+          <button class="chip" data-tpl="shop">🏪 Shop Ledger</button>
+          <button class="chip" data-tpl="quiz">🧠 Study Quiz</button>
+          <button class="chip" data-tpl="portfolio">🌐 Business / Portfolio</button>
+          <button class="chip" data-tpl="timer">⏱️ Focus Timer</button>
+        </div>
+
+        <input type="text" id="studioAppName" class="input-field" placeholder="App Name (e.g., My Shop Ledger)" value="My Smart App" />
+        <textarea id="studioPrompt" class="input-field" rows="2" placeholder="Describe features or welcome text..."></textarea>
+
+        <div class="row-inputs">
+          <div>
+            <label class="field-label">Accent Color</label>
+            <input type="color" id="studioColor" value="#00D2FF" class="color-picker" />
+          </div>
+          <div>
+            <label class="field-label">App Theme</label>
+            <select id="studioTheme" class="input-field">
+              <option value="dark">Dark Mode</option>
+              <option value="light">Daylight Mode</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="studio-mode-switch">
+          <button id="btnVisualMode" class="mode-btn active">Visual Builder</button>
+          <button id="btnCodeMode" class="mode-btn">Mini Code Editor</button>
+        </div>
+
+        <div id="codeEditorBox" class="hidden">
+          <textarea id="studioRawCode" class="code-textarea" rows="8"></textarea>
+        </div>
+
+        <div class="action-row">
+          <button id="btnGenerateApp" class="btn-primary">⚡ Build & Preview</button>
+          <button id="btnExportStudioAqp" class="btn-secondary">📦 Export .aqp</button>
+        </div>
+      </div>
+
+      <div class="preview-wrapper">
+        <div class="preview-header">
+          <span>Live App Sandbox</span>
+          <button id="btnFullSandbox" class="text-btn">⛶ Expand</button>
+        </div>
+        <iframe id="studioPreview" class="preview-frame" sandbox="allow-scripts allow-forms"></iframe>
+      </div>
+    </section>
+
+    <!-- 3. CONVERT & PUBLISH TAB -->
+    <section id="tab-convert" class="tab-view">
+      <div class="section-header">
+        <h2>Convert & Publish .aqp</h2>
+        <span class="badge-offline">Creator Studio</span>
+      </div>
+
+      <div class="card">
+        <p class="helper-text">Package your HTML/CSS/JS project into a verified <strong>.aqp</strong> file or publish directly to your Aureiq Store feed.</p>
+
+        <label class="field-label">App Details</label>
+        <input type="text" id="convName" class="input-field" placeholder="App Name (e.g., Daily Notes)" />
+
+        <div class="row-inputs">
+          <input type="text" id="convAuthor" class="input-field" placeholder="Your Creator Name" />
+          <input type="text" id="convVersion" class="input-field" placeholder="Version (e.g., 1.0.0)" value="1.0.0" />
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="convHasCompany" />
+          <span>Add Company or Studio Name (Optional)</span>
+        </label>
+        <input type="text" id="convCompany" class="input-field hidden" placeholder="Company or Studio Name (e.g., Aureiq Labs)" />
+
+        <label class="field-label">Category</label>
+        <input type="text" id="convCategory" class="input-field" placeholder="Pick below or type custom..." value="Tools" />
+        <div class="template-chips" id="convCatChips">
+          <button type="button" class="chip active" data-cat="Tools">🛠️ Tools</button>
+          <button type="button" class="chip" data-cat="Education">📚 Education</button>
+          <button type="button" class="chip" data-cat="Business">💼 Business</button>
+          <button type="button" class="chip" data-cat="Games">🎮 Games</button>
+          <button type="button" class="chip" data-cat="Social">💬 Social</button>
+          <button type="button" class="chip" data-cat="Media">🎵 Media</button>
+          <button type="button" class="chip" data-cat="Productivity">⚡ Productivity</button>
+          <button type="button" class="chip" data-cat="Finance">💰 Finance</button>
+        </div>
+
+        <label class="field-label">App Description</label>
+        <textarea id="convAbout" class="input-field" rows="3" placeholder="Tell users what this app does, how it works offline, and key features..."></textarea>
+
+        <label class="field-label">App Icon</label>
+        <div class="row-inputs" style="align-items:center;">
+          <input type="text" id="convEmojiIcon" class="input-field" value="📦" maxlength="4" placeholder="Emoji Icon" />
+          <div id="convIconPreviewBox" class="icon-preview-pill">Preview: 📦</div>
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="convImageRights" />
+          <span>I confirm I own the rights to upload and use a custom icon image.</span>
+        </label>
+
+        <label id="convIconUploadLabel" class="btn-secondary full-width file-label disabled-btn" style="margin-bottom:10px;">
+          🖼️ Upload Custom App Icon (PNG/JPG)
+          <input type="file" id="convIconUpload" accept="image/png,image/jpeg,image/webp" disabled hidden />
+        </label>
+
+        <label class="field-label">Project Source Code</label>
+        <label class="btn-secondary full-width file-label" style="margin-bottom:10px;">
+          📂 Upload Project (.html or .zip)
+          <input type="file" id="convFileUpload" accept=".html,.zip" hidden />
+        </label>
+
+        <textarea id="convCode" class="code-textarea" rows="6" placeholder="Paste your index.html code here..."></textarea>
+
+        <label class="check-row">
+          <input type="checkbox" id="convAllowRemix" checked />
+          <span>Allow Remix in Studio (Uncheck to scramble & protect source code)</span>
+        </label>
+
+        <div class="rules-box">
+          <label class="check-row" style="margin:0;">
+            <input type="checkbox" id="convCodeRights" />
+            <span><strong>Creator Rule:</strong> I confirm I own the rights to this code, and it contains no malware, phishing, or harmful scripts.</span>
+          </label>
+        </div>
+
+        <div id="xrayResult" class="xray-box">
+          🛡️ <strong>Safe-Code X-Ray:</strong> Paste or upload code above to auto-detect Offline/Online status & security.
+        </div>
+
+        <div class="action-row" style="margin-bottom:8px;">
+          <button id="btnPreviewConvert" class="btn-secondary">👁️ Test Run</button>
+          <button id="btnPublishStore" class="btn-secondary">🚀 Post to Store</button>
+        </div>
+        <button id="btnConvertAqp" class="btn-primary full-width">📦 Pack & Download .aqp</button>
+      </div>
+    </section>
+    <!-- 4. LIBRARY TAB -->
+    <section id="tab-library" class="tab-view">
+      <div class="section-header">
+        <h2>My App Library</h2>
+        <span id="storageStats" class="badge-info">0 KB Used</span>
+      </div>
+
+      <div class="search-box" style="margin-bottom:10px;">
+        <input type="text" id="librarySearch" placeholder="Search your installed apps..." />
+      </div>
+
+      <div class="vault-bar card">
+        <div>
+          <strong>Backup & Restore Vault</strong>
+          <p class="helper-text" style="margin:0;">Save or load all installed .aqp apps offline</p>
+        </div>
+        <div class="vault-btns">
+          <button id="btnBackupVault" class="btn-secondary small">⬇ Backup</button>
+          <label class="btn-secondary small file-label">
+            ⬆ Restore
+            <input type="file" id="inputRestoreVault" accept=".zip" hidden />
+          </label>
+        </div>
+      </div>
+
+      <div class="import-local card">
+        <span>Have an <strong>.aqp</strong> file on your device?</span>
+        <label class="btn-primary small file-label">
+          + Open .aqp
+          <input type="file" id="inputOpenAqp" accept=".aqp,.zip" hidden />
+        </label>
+      </div>
+
+      <div id="libraryList" class="library-list"></div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM NAVIGATION BAR -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-target="tab-store">
+      <span class="nav-icon">🛍️</span>
+      <span>Store</span>
+    </button>
+    <button class="nav-item" data-target="tab-studio">
+      <span class="nav-icon">✨</span>
+      <span>Studio</span>
+    </button>
+    <button class="nav-item" data-target="tab-convert">
+      <span class="nav-icon">📦</span>
+      <span>Convert</span>
+    </button>
+    <button class="nav-item" data-target="tab-library">
+      <span class="nav-icon">📱</span>
+      <span>Library</span>
+    </button>
+  </nav>
+
+  <!-- APP DETAILS & CREATOR PROFILE MODAL -->
+  <div id="appDetailModal" class="modal-backdrop hidden">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- LIVE SANDBOX RUNNER MODAL -->
+  <div id="sandboxModal" class="modal-backdrop hidden">
+    <div class="sandbox-sheet">
+      <div class="sandbox-topbar">
+        <span id="sandboxTitle">Running .aqp App</span>
+        <button id="closeSandbox" class="icon-btn">✕</button>
+      </div>
+      <iframe id="liveAppFrame" class="full-iframe" sandbox="allow-scripts allow-forms allow-modals"></iframe>
+    </div>
+  </div>
+
+  <!-- SYSTEM INSTALL CONFIRMATION MODAL -->
+  <div id="installConfirmModal" class="modal-backdrop hidden">
+    <div class="confirm-sheet">
+      <div class="confirm-header">
+        <span class="confirm-badge">Aureiq Package Installer</span>
+      </div>
+      <h3 id="confirmAppName">Install App?</h3>
+      <p id="confirmAppMeta" class="helper-text">Size: 42 KB • Verified Safe-Code X-Ray</p>
+      <div class="confirm-actions">
+        <button id="btnCancelInstall" class="btn-secondary">Cancel</button>
+        <button id="btnConfirmInstall" class="btn-primary">Install</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BRANDED NOTICE / ALERT POP-UP -->
+  <div id="brandNoticeModal" class="modal-backdrop hidden">
+    <div class="confirm-sheet">
+      <div class="confirm-header">
+        <span class="confirm-badge">Aureiq Hub</span>
+      </div>
+      <h3 id="noticeTitle">Notice</h3>
+      <p id="noticeMessage" class="helper-text"></p>
+      <button id="btnCloseNotice" class="btn-primary full-width" style="margin-top:10px;">Got It</button>
+    </div>
+  </div>
+
+  <!-- FLOATING BRAND TOAST -->
+  <div id="brandToast" class="brand-toast hidden"></div>
+
+    <script src="app.js?v=3"></script>
+</body>
+</html>

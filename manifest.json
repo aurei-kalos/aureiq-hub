@@ -1,24 +1,33 @@
 {
+  "id": "/aureiq-hub/",
   "name": "Aureiq Hub — .aqp App Ecosystem",
   "short_name": "Aureiq Hub",
   "description": "100% offline-first app store, studio builder, and sandboxed .aqp runner.",
-  "start_url": "./index.html",
+  "start_url": "/aureiq-hub/index.html",
+  "scope": "/aureiq-hub/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#070b14",
   "theme_color": "#00d2ff",
-  "orientation": "portrait",
+  "categories": ["utilities", "developer", "productivity"],
   "icons": [
     {
       "src": "logo.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "logo.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

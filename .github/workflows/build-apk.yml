@@ -1,0 +1,55 @@
+name: Build Aureiq Hub APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Prepare web assets from Aureiq Hub folder
+        run: |
+          mkdir -p www
+          if [ -d "Aureiq Hub" ]; then
+            cp -r "Aureiq Hub"/* www/
+          else
+            cp -r *.html *.png *.jpg *.css *.js assets/ www/ 2>/dev/null || true
+          fi
+          ls -la www/
+
+      - name: Initialize Capacitor and Android
+        run: |
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init "Aureiq Hub" "com.aureikalos.aureiqhub" --web-dir=www
+          npx cap add android
+          npx cap sync android
+
+      - name: Build Debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aureiq-Hub-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk

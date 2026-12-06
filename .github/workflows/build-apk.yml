@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
@@ -24,19 +26,21 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Prepare web assets
+      - name: Prepare web assets and logo
         run: |
-          mkdir -p www
+          mkdir -p www assets
           cp -r *.html *.png *.jpg *.css *.js *.json www/ 2>/dev/null || true
           rm -f www/package*.json www/capacitor.config.json
-          ls -la www/
+          cp logo.png assets/icon.png
+          cp logo.png assets/splash.png
 
-      - name: Initialize Capacitor and Android
+      - name: Initialize Capacitor and Generate Icons
         run: |
           npm init -y
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/assets
           npx cap init "Aureiq Hub" "com.aureikalos.aureiqhub" --web-dir=www
           npx cap add android
+          npx capacitor-assets generate --android --iconBackgroundColor '#0b0f19' --splashBackgroundColor '#0b0f19'
           npx cap sync android
 
       - name: Build Debug APK
@@ -45,9 +49,12 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../Aureiq-Hub.apk
 
-      - name: Upload APK Artifact
-        uses: actions/upload-artifact@v4
+      - name: Publish Public Download Link
+        uses: softprops/action-gh-release@v2
         with:
-          name: Aureiq-Hub-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          tag_name: v1.0-latest
+          name: Aureiq Hub (Android APK)
+          body: Official Android APK for Aureiq Hub. Download and install directly on Android!
+          files: Aureiq-Hub.apk

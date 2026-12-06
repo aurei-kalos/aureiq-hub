@@ -24,26 +24,24 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Prepare web assets from Aureiq Hub folder
+      - name: Prepare web assets
         run: |
           mkdir -p www
-          if [ -d "Aureiq Hub" ]; then
-            cp -r "Aureiq Hub"/* www/
-          else
-            cp -r *.html *.png *.jpg *.css *.js assets/ www/ 2>/dev/null || true
-          fi
+          cp -r *.html *.png *.jpg *.css *.js *.json www/ 2>/dev/null || true
+          rm -f www/package*.json www/capacitor.config.json
           ls -la www/
 
       - name: Initialize Capacitor and Android
         run: |
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap init "Aureiq Hub" "com.aureikalos.aureiqhub" --web-dir=www
           npx cap add android
           npx cap sync android
 
       - name: Build Debug APK
         run: |
+          echo "configurations.all { resolutionStrategy { force 'org.jetbrains.kotlin:kotlin-stdlib:1.8.22', 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22', 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22' } }" >> android/app/build.gradle
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
